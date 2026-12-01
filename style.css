@@ -1,0 +1,462 @@
+
+/* LAB 3 - RESPONSIVE STUDENT PORTFOLIO */
+
+/* General styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --purple: #8063b5;
+    --dark-purple: #493765;
+    --pink: #f6d9e8;
+    --blue: #dcecf8;
+    --lavender: #d9c9f5;
+    --background: #fffaff;
+    --text: #40384a;
+    --muted: #756c80;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* Navigation */
+header {
+    background: rgba(255, 250, 255, 0.96);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px rgba(73, 55, 101, 0.08);
+}
+
+.navbar {
+    width: min(1100px, 90%);
+    min-height: 72px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--dark-purple);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+/* Common sections */
+.section {
+    width: min(1100px, 90%);
+    margin: auto;
+    padding: 5rem 0;
+}
+
+.eyebrow {
+    color: var(--purple);
+    letter-spacing: 0.15em;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.section-heading h2 span {
+    color: var(--purple);
+}
+
+/* Hero section */
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.hero-text {
+    flex: 1 1 55%;
+    animation: fadeUp 1s ease both;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.2;
+    margin-bottom: 0.7rem;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero h2 {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    margin-bottom: 1rem;
+}
+
+.animated-text {
+    color: var(--purple);
+    animation: textColor 4s infinite alternate;
+}
+
+.intro {
+    max-width: 580px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 1.8rem;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 20px rgba(73, 55, 101, 0.18);
+}
+
+.primary {
+    background: var(--purple);
+    color: white;
+}
+
+.primary:hover {
+    background: var(--dark-purple);
+}
+
+.secondary {
+    background: white;
+    color: var(--dark-purple);
+    border: 1px solid var(--purple);
+}
+
+/* Profile visual */
+.hero-visual {
+    flex: 1 1 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 1.2s ease both;
+}
+
+.profile-circle {
+    width: min(310px, 70vw);
+    aspect-ratio: 1;
+    border-radius: 48% 52% 57% 43%;
+    background: linear-gradient(
+        140deg,
+        var(--pink),
+        var(--blue),
+        var(--lavender)
+    );
+    display: grid;
+    place-items: center;
+    color: var(--purple);
+    font-family: Georgia, serif;
+    font-size: 5rem;
+    font-weight: bold;
+    border: 10px solid white;
+    box-shadow: 15px 18px 0 rgba(217, 201, 245, 0.45);
+}
+
+.hero-visual p {
+    margin-top: 1.5rem;
+    color: var(--muted);
+}
+
+/* About section */
+.about-card,
+.contact-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 2.2rem;
+    background: white;
+    border: 1px solid #eee5f7;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(73, 55, 101, 0.07);
+}
+
+.about-card p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+}
+
+.tags span,
+.project-type {
+    background: var(--blue);
+    color: var(--dark-purple);
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+/* Skills section - CSS Grid */
+.skills-grid,
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+.skill-card {
+    text-align: center;
+    padding: 1.7rem 1rem;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #eee5f7;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 28px rgba(73, 55, 101, 0.13);
+}
+
+.skill-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: var(--pink);
+    color: var(--dark-purple);
+    font-weight: bold;
+    font-size: 1.15rem;
+}
+
+.skill-card:nth-child(even) .skill-icon {
+    background: var(--blue);
+}
+
+.skill-card h3,
+.project-info h3 {
+    font-family: Georgia, serif;
+    margin-bottom: 0.4rem;
+}
+
+.skill-card p,
+.project-info p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Projects section */
+.project-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #eee5f7;
+    border-radius: 20px;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.project-art {
+    min-height: 145px;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+    font-size: 3rem;
+    color: var(--dark-purple);
+}
+
+.art-one {
+    background: var(--lavender);
+}
+
+.art-two {
+    background: var(--pink);
+}
+
+.art-three {
+    background: var(--blue);
+}
+
+.art-four {
+    background: #eee5d8;
+}
+
+.project-info {
+    padding: 1.25rem;
+}
+
+.project-type {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+/* Contact section */
+.contact-card {
+    text-align: center;
+}
+
+.contact-card p {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+.contact-card .buttons {
+    justify-content: center;
+}
+
+/* Footer */
+footer {
+    padding: 1.5rem 5%;
+    background: #eee7f8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    color: var(--dark-purple);
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: var(--dark-purple);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes textColor {
+    from {
+        color: #8063b5;
+    }
+    to {
+        color: #d27da9;
+    }
+}
+
+/* Tablet responsiveness */
+@media (max-width: 850px) {
+    .hero {
+        gap: 2rem;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 1rem 0;
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 0.8rem 1.1rem;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 3rem;
+    }
+
+    .hero .buttons {
+        justify-content: center;
+    }
+
+    .profile-circle {
+        width: 230px;
+        font-size: 3.5rem;
+    }
+
+    .section {
+        padding: 4rem 0;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 1.5rem;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
